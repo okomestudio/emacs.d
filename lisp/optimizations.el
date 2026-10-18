@@ -5,8 +5,7 @@
 ;;
 ;;; Code:
 
-(defcustom ok-gc-high-cons-threshold (* 32 1024 1024)
-  "Default high cons GC threshold.")
+(require 'ok)
 
 (use-package emacs
   :custom ((byte-compile-warnings '(cl-functions))
@@ -21,28 +20,26 @@
            (inhibit-compacting-font-caches t)
 
            (idle-update-delay 1.0))
-  :hook ((minibuffer-setup . gc-cons-threshold--max-out)
-         (minibuffer-exit . gc-cons-threshold--revert))
   :init
   ;; Suppress bidirectional parentheses algorithm for LTR only sessions:
   (setq-default bidi-display-reordering t
                 bidi-paragraph-direction 'left-to-right
-                bidi-inhibit-bpa t)
+                bidi-inhibit-bpa t))
 
+(use-package emacs
+  ;; Garbage collection.
+  :custom (garbage-collection-messages ok-debug)
   :config
-  (defun gc-cons-threshold--max-out ()
+  (defun gc-cons-threshold--set-high ()
     (setopt gc-cons-threshold most-positive-fixnum))
 
-  (defun gc-cons-threshold--revert ()
-    (setopt gc-cons-threshold ok-gc-high-cons-threshold)))
+  (defun gc-cons-threshold--set-default ()
+    (setopt gc-cons-threshold (* 64 1024 1024)))
 
-(use-package gcmh
-  ;; The Garbage Collector Magic Hack.
-  :defer nil
-  :hook ((after-init . gcmh-mode)
-         (focus-out-hook . garbage-collect))
-  :custom ((gcmh-high-cons-threshold ok-gc-high-cons-threshold)
-           (gcmh-idle-delay 5)))
+  :hook ((after-init . (lambda () (run-with-idle-timer 15 t #'garbage-collect)))
+         (focus-out . garbage-collect)
+         (minibuffer-setup . gc-cons-threshold--set-high)
+         (minibuffer-exit . gc-cons-threshold--set-default)))
 
 (use-package on
   ;; Hooks for faster Emacs startup.
