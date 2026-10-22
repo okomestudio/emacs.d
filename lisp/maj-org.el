@@ -10,7 +10,7 @@
 
 (use-package org
   :bind ( :map org-mode-map
-          ("C-S-o" . org-ok-insert-newline-above)
+          ("C-S-o" . crux-smart-open-line-above)
           ("C-c C-l" . org-insert-link)
           ("C-c C-q" . org-set-tags-command)
           ("C-c C-x l" . math-preview-ok-toggle)
@@ -48,16 +48,6 @@
            (org-tags-column 0)
            (org-todo-keywords '((sequence "TODO" "WIP" "|" "SKIP" "DONE")))
            (org-use-speed-commands t))
-  :hook (org-mode
-         . (lambda ()
-             ;; TODO(2026-03-06): `org-lint' of the current `org-mode' produces
-             ;; numerous lint errors. This seems to be a known bug in upstream,
-             ;; soon to be patched. Disable `org-lint' meanwhile.
-             ;; (setq-local flycheck-disabled-checkers
-             ;;             (cons 'org-lint
-             ;;                   flycheck-disabled-checkers))
-             (add-to-list 'flycheck-disabled-checkers 'org-lint)
-             (flycheck-mode 1)))
   :config
   ;; NOTE(2026-09-21): `org-entry-put' frequently fail by inserting
   ;; properly in an incorrect place. It looks like the following patch
@@ -153,20 +143,6 @@ decreases scheduled or deadline date by one day."
   (keymap-unset org-mode-map "C-S-'" t)
   (keymap-unset org-mode-map "C-M-'" t)
 
-  (defun org-ok-insert-newline-above (&optional arg)
-    "Insert a newline before the current line or the current heading.
-Without the prefix argument, a newline is inserted before the current
-line. With the prefix argument, a newline is inserted before the heading
-of the current section."
-    (interactive "P")
-    (call-interactively (pcase (car arg)
-                          (4 (lambda ()
-                               (interactive)
-                               (save-mark-and-excursion
-                                 (org-previous-visible-heading 1)
-                                 (org-return))))
-                          (_ #'ok-edit-insert-newline-above))))
-
   (defun org-ok-insert-list-item (&optional beg end text)
     "Insert list item.
 This command delegates work to `org-insert-item' except when called at the
@@ -221,7 +197,18 @@ beginning of line, in which case it will create a new list."
      (shell . t)
      (sql . t)
      (sqlite . t)
-     (typescript . t))))
+     (typescript . t)))
+
+  :hook (org-mode
+         . (lambda ()
+             ;; TODO(2026-03-06): `org-lint' of the current `org-mode' produces
+             ;; numerous lint errors. This seems to be a known bug in upstream,
+             ;; soon to be patched. Disable `org-lint' meanwhile.
+             ;; (setq-local flycheck-disabled-checkers
+             ;;             (cons 'org-lint
+             ;;                   flycheck-disabled-checkers))
+             (add-to-list 'flycheck-disabled-checkers 'org-lint)
+             (flycheck-mode 1))))
 
 (use-package org-contrib)
 
