@@ -1,8 +1,8 @@
 text-mode
 (file-locvar (locvar "# foo: \"bar\""))
-(file-locvar-en-gb (locvar "# jinx-language: \"en_GB\""))
-(file-locvar-en-us (locvar "# jinx-language: \"en_US\""))
-(file-locvar-ja (locvar "# jinx-language: \"ja\"\n# lsp-ltex-language: \"ja-JP\""))
+(file-locvar-en-gb (locvar "# jinx-languages: \"en_GB\""))
+(file-locvar-en-us (locvar "# jinx-languages: \"en_US\""))
+(file-locvar-ja (locvar "# jinx-languages: \"ja\"\n# lsp-ltex-language: \"ja-JP\""))
 (page (p "Page: " page t)
       (zenkaku "(p. " "（") (s page) (zenkaku ")" "頁）")
       :ann "Page number"
