@@ -92,6 +92,8 @@
           ("M-]" . point-redo) ))
 
 (use-package undo-fu-session
+  :custom (undo-fu-session-incompatible-files
+           '("/COMMIT_EDITMSG\\'" "/git-rebase-todo\\'"))
   :hook (on-first-input . undo-fu-session-global-mode))
 
 (use-package vundo
