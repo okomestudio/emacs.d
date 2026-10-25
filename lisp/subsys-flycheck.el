@@ -122,6 +122,14 @@ The function returns nil, if the file does not exists."
       (let ((lang (if (flycheck-buffer-lang-ja-p) "ja-JP" "en-US")))
         (setq-local flycheck-languagetool-language lang))))
 
+  ;; NOTE(2026-10-25): For debugging LanguageTool bugs.
+  (advice-add #'flycheck-languagetool--read-results :around
+              (lambda (fun status &rest args)
+                (if (or (null status)
+                        (plist-get status :error))
+                    (message "LanguageTool request failed: %s" (plist-get status :error))
+                  (apply fun status args))))
+
   :hook ((text-mode . flycheck-languagetool--switch-lang)
          (text-mode . flycheck-languagetool--on-init)))
 
