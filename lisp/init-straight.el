@@ -186,7 +186,7 @@
          :files (:defaults "images/*.svg") )
        ( org-excalidraw git github "4honor/org-excalidraw" )
        ( org-hide-drawers git github "krisbalintona/org-hide-drawers"
-         :branch "devel" )
+         :fork ( :branch "hide-comment" ) )
        ( org-id-ext git github "okomestudio/org-id-ext" )
        ( org-modern-indent git github "jdtsmith/org-modern-indent" )
        ( org-ok git github "okomestudio/org-ok"
