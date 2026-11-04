@@ -30,6 +30,7 @@
 
 (use-package magit-prime
   ;; Speedup magit by priming caches before refresh.
+  :disabled
   :hook (on-first-file-hook . magit-prime-mode))
 
 (use-package magit-todos
