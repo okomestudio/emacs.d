@@ -126,6 +126,8 @@
     (org-roam-timestamps-mode +1))
 
   (with-eval-after-load 'org-roam-ok-node
+    (advice-add #'org-roam-ok-node-extract-subtree :around
+                #'org-roam-timestamps-ok--disable)
     (advice-add #'org-roam-ok-node-file-save :around
                 #'org-roam-timestamps-ok--disable)))
 
