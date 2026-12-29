@@ -337,6 +337,10 @@ PATH is the citekey string."
 (use-package org-id-ext)
 
 (use-package or-zettel
+  :config
+  (add-to-list 'or-zettel-relationship-keywords "instance-of")
+  (add-to-list 'or-zettel-relationship-keywords "part-of")
+
   :hook (org-mode . or-zettel-mode))
 
 (use-package or-struktur
